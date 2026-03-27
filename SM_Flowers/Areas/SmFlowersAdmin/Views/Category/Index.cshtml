@@ -1,0 +1,43 @@
+﻿
+@model List<Category>
+@{
+    int count=0;
+}
+<div class="col-lg-6 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Hoverable Table</h4>
+
+            <a asp-controller="Category" asp-action="Create"  class="badge badge-success">Create Category</a>
+           
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Name</th>
+                            <th>Product Count</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                       @foreach (var item in Model)
+                        {
+                            count++;
+                            <tr>
+                                <td>@count</td>
+                                <td>@item.Name</td>
+                                <td>@item.products.Count</td>
+                                <td>
+                                    <a asp-controller="category" asp-action="delete" asp-route-id="@item.Id"  class="badge badge-danger"><i class="mdi mdi-delete-forever"></i></a>
+                                <a asp-controller="category" asp-action="update" asp-route-id="@item.Id" class="badge badge-warning">Update</a>
+                                <a class="badge badge-success">Detail</a></td>
+                            </tr>
+                        }
+                     
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

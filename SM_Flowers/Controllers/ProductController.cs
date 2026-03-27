@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using SM_Flowers.DAL;
 using SM_Flowers.Models;
 
@@ -18,7 +19,11 @@ namespace SM_Flowers.Controllers
             {
                 return BadRequest();
             }
-            Product product = _context.products.FirstOrDefault(p => p.Id == id);
+            Product product = _context.products.
+                Include(p=>p.Category).
+                Include(p=>p.season).
+                Include(p=>p.ProductColors).ThenInclude(c=>c.Color).
+                FirstOrDefault(p => p.Id == id);
             if (product is null)
             {
                 return NotFound();

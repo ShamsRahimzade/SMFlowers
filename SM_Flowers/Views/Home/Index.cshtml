@@ -1,4 +1,4 @@
-﻿@using SM_Flowers.ViewModels;
+﻿
 @model HomeVM
       <div class="slider-area">
         <!-- Main Slider -->
@@ -535,12 +535,12 @@
                       <a asp-controller="Product" asp-action="Detail" asp-route-id="@item.Id">
                         <img
                           class="primary-img"
-                          @* src="~/assets/images/website-images//@item.Image" *@
+                                             src="~/assets/images/website-images//@item.ProductImages.FirstOrDefault(p=>p.IsPrimary==true).URL"
                           alt="Product Images"
                         />
                         <img
                           class="secondary-img"
-                          src="~/assets/images/website-images//@item.ProductImages"
+                          src="~/assets/images/website-images//@item.ProductImages.FirstOrDefault(p=>p.IsPrimary==false).URL"
                           alt="Product Images"
                         />
                       </a>

@@ -1,11 +1,13 @@
 ﻿using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using SM_Flowers.DAL;
 using SM_Flowers.Models;
 using SM_Flowers.ViewModels;
 
 namespace SM_Flowers.Controllers
 {
+
 	public class HomeController : Controller
 	{
 		private readonly AppDbContext _context;
@@ -17,7 +19,7 @@ namespace SM_Flowers.Controllers
         public IActionResult Index()
 		{
 			List<Slide> slides= _context.Slides.OrderBy(s=>s.Id).Take(2).ToList();
-			List<Product> products = _context.products.ToList();
+			List<Product> products = _context.products.Include(p=>p.ProductImages).ToList();
 			HomeVM home = new HomeVM
 			{
 				Slides = slides,
